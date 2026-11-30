@@ -24,7 +24,8 @@ AgendaBurn, formerly MeetingMeter, is the product at https://agendaburn.com. The
 
 ## Compare
 
-- [Compare meeting cost tools](https://agendaburn.com/compare): AgendaBurn versus Flowtrace, Calwise, and MeetingToll
+- [Compare meeting cost tools](https://agendaburn.com/compare): AgendaBurn versus Meetful, Hourari, Flowtrace, Calwise, and MeetingToll
+- [Meeting cost calculator vs Meetful vs Hourari](https://agendaburn.com/vs/meetful-hourari)
 - [AgendaBurn vs Flowtrace](https://agendaburn.com/vs/flowtrace)
 - [AgendaBurn vs Calwise](https://agendaburn.com/vs/calwise)
 - [AgendaBurn vs MeetingToll](https://agendaburn.com/vs/meetingtoll)

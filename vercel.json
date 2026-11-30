@@ -251,6 +251,11 @@
       "source": "/vs/meetingtoll/",
       "destination": "/vs/meetingtoll",
       "statusCode": 301
+    },
+    {
+      "source": "/vs/meetful-hourari/",
+      "destination": "/vs/meetful-hourari",
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -377,6 +382,10 @@
     {
       "source": "/vs/meetingtoll",
       "destination": "/vs/meetingtoll.html"
+    },
+    {
+      "source": "/vs/meetful-hourari",
+      "destination": "/vs/meetful-hourari.html"
     },
     {
       "source": "/",

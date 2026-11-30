@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting Cost Calculator vs Meetful vs Hourari | AgendaBurn</title>
+  <meta name="description" content="How AgendaBurn’s live meeting cost calculator differs from Meetful’s and Hourari’s free calculators. Feature and pricing notes from each vendor’s public site, including when the other tool is the better fit." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://agendaburn.com/vs/meetful-hourari" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agendaburn.com/vs/meetful-hourari" />
+  <meta property="og:title" content="Meeting Cost Calculator vs Meetful vs Hourari | AgendaBurn" />
+  <meta property="og:description" content="How AgendaBurn’s live meeting cost calculator differs from Meetful’s and Hourari’s free calculators. Feature and pricing notes from each vendor’s public site, including when the other tool is the better fit." />
+  <meta property="og:image" content="https://agendaburn.com/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Meeting Cost Calculator vs Meetful vs Hourari | AgendaBurn", "description": "How AgendaBurn’s live meeting cost calculator differs from Meetful’s and Hourari’s free calculators. Feature and pricing notes from each vendor’s public site, including when the other tool is the better fit.", "url": "https://agendaburn.com/vs/meetful-hourari", "isPartOf": {"@type": "WebSite", "name": "AgendaBurn", "url": "https://agendaburn.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between these meeting cost calculators?", "acceptedAnswer": {"@type": "Answer", "text": "AgendaBurn is a live timer: you add attendees, hit Start, and the dollar total ticks up while the meeting runs. Meetful’s and Hourari’s calculators are planning tools. They estimate cost from headcount, pay, duration, and how often the meeting repeats, and they update as you type. They do not run a live in-meeting total."}}, {"@type": "Question", "name": "How much do Meetful and Hourari cost?", "acceptedAnswer": {"@type": "Answer", "text": "Both publish a free calculator that needs no account. As of November 30, 2026, Meetful’s pricing page lists Free, Premium at $10 per month, Pro at $15 per month, and Ultra at $20 per seat for its video-meeting product, and also says paid plans are not on sale yet, with everything marked Pro open to every account until they are. Hourari’s pricing page lists a Free product plan at $0 for up to 5 people, Team at $10 per seat per month, Business at $18 per seat per month, and Enterprise by quote, with a 14-day free trial on paid plans and no credit card required to start. Confirm current prices on meetful.com/pricing and hourari.com/pricing."}}, {"@type": "Question", "name": "Does AgendaBurn include benefits and payroll in the cost?", "acceptedAnswer": {"@type": "Answer", "text": "AgendaBurn prices a meeting from the salaries and roles you enter and the time on the live timer. On the public pages we checked, it does not offer a separate employer-cost or benefits toggle like Meetful’s multiplier or Hourari’s optional 1.43 benefits-and-payroll switch. Confirm the current behavior in the app."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://agendaburn.com/"}, {"@type": "ListItem", "position": 2, "name": "Compare", "item": "https://agendaburn.com/compare"}, {"@type": "ListItem", "position": 3, "name": "Meeting cost calculator vs Meetful vs Hourari", "item": "https://agendaburn.com/vs/meetful-hourari"}]}</script>
+  <style>
+:root {
+  --bg: #091018;
+  --surface: #111b27;
+  --border: rgba(116, 187, 255, 0.14);
+  --text: #eef5fb;
+  --muted: #8ea6bd;
+  --accent: #78d6ff;
+  --gold: #ffd38f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: linear-gradient(180deg, #071019 0%, #091018 42%, #0d1520 100%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav, footer {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,11,16,0.96);
+}
+footer { border-bottom: 0; border-top: 1px solid var(--border); margin-top: 64px; }
+.nav-logo, .footer-logo { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; text-decoration: none; }
+.nav-logo-mark, .footer-logo-mark {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: linear-gradient(135deg, #f6b54d, var(--gold));
+  color: #091018; display: flex; align-items: center; justify-content: center;
+}
+.nav-links, .footer-links { display: flex; gap: 18px; list-style: none; flex-wrap: wrap; font-size: 14px; }
+.nav-links a, .footer-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover, .footer-links a:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; background: var(--accent); color: #091018; font-weight: 700; border-radius: 14px; padding: 12px 18px; text-decoration: none; }
+.btn:hover { text-decoration: none; filter: brightness(1.05); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 24px; }
+.kicker { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.15; margin: 12px 0 16px; }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; letter-spacing: -0.02em; }
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.lede, p, li { color: var(--muted); }
+.lede { font-size: 1.05rem; margin-bottom: 24px; }
+.note { font-size: 0.88rem; border-left: 3px solid var(--accent); padding: 10px 14px; background: rgba(120,214,255,0.08); border-radius: 8px; margin: 20px 0 28px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin: 12px 0; }
+.grid { display: grid; gap: 12px; }
+@media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.faq-q { color: var(--text); font-weight: 650; margin-top: 18px; }
+.faq-a { margin-top: 6px; }
+.cta { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.footer-copy { color: var(--muted); font-size: 13px; }
+ul.plain { margin: 8px 0 16px 20px; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo"><span class="nav-logo-mark">$</span>AgendaBurn</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/app">Open App</a></li>
+      <li><a href="/compare">Compare</a></li>
+      <li><a href="https://blog.agendaburn.com/">Blog</a></li>
+    </ul>
+    <a class="btn" href="/app">Start free</a>
+  </nav>
+  <main class="wrap">
+    <p class="kicker">Comparison</p>
+    <h1>Meeting cost calculator vs Meetful vs Hourari</h1>
+    <p class="lede">Meetful and Hourari both publish free meeting cost calculators. AgendaBurn is a live timer that ticks up while a meeting runs. This page compares those three calculators, and notes where Meetful’s and Hourari’s broader products go further than a calculator.</p>
+    <p class="note">Facts below were checked on each vendor’s public website on November 30, 2026 (America/New_York). Pricing and features change; confirm details on the linked official pages before you buy. AgendaBurn is not affiliated with these companies.</p>
+
+<p>Sources: <a href="https://meetful.com/tools/meeting-cost-calculator">meetful.com/tools/meeting-cost-calculator</a>, <a href="https://meetful.com/pricing">meetful.com/pricing</a>, <a href="https://www.hourari.com/calculator">hourari.com/calculator</a>, <a href="https://www.hourari.com/pricing">hourari.com/pricing</a>, and <a href="https://agendaburn.com/app">agendaburn.com/app</a>.</p>
+
+<h2>Quick comparison</h2>
+<table>
+  <thead><tr><th></th><th>AgendaBurn</th><th>Meetful calculator</th><th>Hourari calculator</th></tr></thead>
+  <tbody>
+    <tr><th>Best for</th><td>A live dollar timer during a meeting, in a browser or on a shared screen</td><td>A planning estimate (per meeting, week, and year) that updates as you type. Meetful’s main product is AI video meetings</td><td>A planning estimate by meeting, week, month, and year, with an optional benefits and payroll multiplier. Hourari’s main product tracks cost on connected calendars</td></tr>
+    <tr><th>How you use it</th><td>Add attendees by role and salary, hit Start, and watch the total tick up live</td><td>Enter headcount, average pay, duration, and frequency, with an optional employer-cost multiplier. No sign-up; nothing is saved</td><td>Enter attendees, salary, duration, and frequency, with an optional “include benefits and payroll costs” switch. No account is required for the calculator</td></tr>
+    <tr><th>Live in-meeting timer</th><td>Yes, in the web app</td><td>No. The calculator is a planning tool</td><td>No. The free calculator is a planning tool. The Hourari product prices meetings on a connected Google or Outlook calendar</td></tr>
+    <tr><th>How cost is worked out</th><td>From the salaries and roles you enter and the time on the live timer</td><td>Each person’s hourly pay, times the people in the room, times duration, plus an optional employer-cost multiplier. A year’s pay is divided by 2,080 hours. A year of meetings is 52 weeks. Example on Meetful’s page: six people at $60 an hour, a 1.25× multiplier, and 30 minutes costs $225, or $11,700 across 52 weekly meetings</td><td>People × length in hours × hourly rate, where hourly rate is annual salary divided by 2,080. The optional benefits switch uses a 1.43 multiplier, which Hourari ties to BLS Employer Costs for Employee Compensation (June 2026, wages as 70% of what US private employers paid). Example on Hourari’s page: eight people on $100,000 a year, 60 minutes, is $385 on salary only, or $550 with benefits</td></tr>
+    <tr><th>Free calculator</th><td>Free forever for up to 3 attendees, no credit card, no signup</td><td>Free tool, no sign-up, nothing saved</td><td>Free tool, no account needed</td></tr>
+    <tr><th>Related product / paid plans</th><td>Pro at $4.99 per month, with calendar import, Slack sharing, AI debriefs, and PDF export</td><td>Meetful’s pricing is for its video-meeting product. As of November 30, 2026, the pricing page lists Free, Premium at $10 per month, Pro at $15 per month, and Ultra at $20 per seat, and also says paid plans are not on sale yet, with everything marked Pro open to every account until they are. Confirm on meetful.com/pricing</td><td>Hourari’s product plan, as of November 30, 2026: Free at $0 for up to 5 people; Team at $10 per seat per month ($120 per seat per year); Business at $18 per seat per month ($216 per seat per year); Enterprise by quote. Paid plans include a 14-day free trial and no credit card to start. Confirm on hourari.com/pricing</td></tr>
+  </tbody>
+</table>
+
+<h2>When Meetful is the better fit</h2>
+<ul class="plain">
+  <li>You want a no-signup planning calculator that shows weekly and yearly totals, and an optional employer-cost multiplier, as you type.</li>
+  <li>You want Meetful’s video-meeting product (per-speaker transcripts, recaps, and action items), not a cost timer in the room.</li>
+</ul>
+
+<h2>When Hourari is the better fit</h2>
+<ul class="plain">
+  <li>You want a planning calculator with week, month, and year totals, and an optional benefits-and-payroll multiplier grounded in published BLS figures.</li>
+  <li>You want meeting cost on a connected Google Calendar or Outlook, plus budgets, recurring-meeting reviews, or Slack cost reports. That is Hourari the product, not only the calculator.</li>
+</ul>
+
+<h2>When AgendaBurn is the better fit</h2>
+<ul class="plain">
+  <li>You want a climbing dollar figure visible to the people in the room, without connecting a calendar or starting a video call.</li>
+  <li>You are an individual or a small group (the free plan is capped at 3 attendees).</li>
+  <li>You want a lightweight Pro plan ($4.99/month) for calendar import, Slack sharing, AI debriefs, and PDF export, with free-tier salary data kept on the device.</li>
+</ul>
+<p>AgendaBurn does not offer Hourari’s calendar-wide tracking, meeting budgets, or agenda firewall, and it is not a video-meeting product like Meetful. If those are the job, use those products.</p>
+
+    <h2>FAQ</h2>
+    <h3 class="faq-q">What is the difference between these meeting cost calculators?</h3>
+<p class="faq-a">AgendaBurn is a live timer: you add attendees, hit Start, and the dollar total ticks up while the meeting runs. Meetful’s and Hourari’s calculators are planning tools. They estimate cost from headcount, pay, duration, and how often the meeting repeats, and they update as you type. They do not run a live in-meeting total.</p>
+<h3 class="faq-q">How much do Meetful and Hourari cost?</h3>
+<p class="faq-a">Both publish a free calculator that needs no account. As of November 30, 2026, Meetful’s pricing page lists Free, Premium at $10 per month, Pro at $15 per month, and Ultra at $20 per seat for its video-meeting product, and also says paid plans are not on sale yet, with everything marked Pro open to every account until they are. Hourari’s pricing page lists a Free product plan at $0 for up to 5 people, Team at $10 per seat per month, Business at $18 per seat per month, and Enterprise by quote, with a 14-day free trial on paid plans and no credit card required to start. Confirm current prices on meetful.com/pricing and hourari.com/pricing.</p>
+<h3 class="faq-q">Does AgendaBurn include benefits and payroll in the cost?</h3>
+<p class="faq-a">AgendaBurn prices a meeting from the salaries and roles you enter and the time on the live timer. On the public pages we checked, it does not offer a separate employer-cost or benefits toggle like Meetful’s multiplier or Hourari’s optional 1.43 benefits-and-payroll switch. Confirm the current behavior in the app.</p>
+    <div class="cta">
+      <a class="btn" href="/app">Open the free calculator</a>
+      <a href="/compare">See all comparisons</a>
+    </div>
+  </main>
+  <footer>
+    <a href="/" class="footer-logo"><span class="footer-logo-mark">$</span>AgendaBurn</a>
+    <ul class="footer-links">
+      <li><a href="/compare">Compare</a></li>
+      <li><a href="/app">Open App</a></li>
+      <li><a href="https://blog.agendaburn.com/">Blog</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/terms">Terms</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 AgendaBurn</div>
+  </footer>
+</body>
+</html>
