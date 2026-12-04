@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MeetingMeter — backend server. Serves the UI and persists meeting history."""
+"""AgendaBurn — backend server. Serves the UI and persists meeting history."""
 
 import json
 import os
@@ -110,7 +110,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 8766
-    print(f"MeetingMeter running at http://localhost:{PORT}")
+    print(f"AgendaBurn running at http://localhost:{PORT}")
     print("Press Ctrl+C to stop.")
     server = HTTPServer(("localhost", PORT), Handler)
     try:

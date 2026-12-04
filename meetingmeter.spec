@@ -76,7 +76,7 @@ app = BUNDLE(
         'CFBundleShortVersionString': '1.0',
         'CFBundleVersion': '1.0',
         'NSHighResolutionCapable': True,
-        'CFBundleName': 'MeetingMeter',
-        'CFBundleDisplayName': 'MeetingMeter',
+        'CFBundleName': 'AgendaBurn',
+        'CFBundleDisplayName': 'AgendaBurn',
     },
 )
