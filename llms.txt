@@ -2,7 +2,7 @@
 
 > Free real-time meeting cost calculator. Add attendees by salary and role, start the timer, and watch the dollar cost of the meeting tick up live.
 
-AgendaBurn, formerly MeetingMeter, is the product at https://agendaburn.com. The legacy domain meetingmeter.tech redirects here. Articles live on the blog at https://blog.agendaburn.com/.
+AgendaBurn is the product at https://agendaburn.com. The legacy domain meetingmeter.tech redirects here. Articles live on the blog at https://blog.agendaburn.com/.
 
 ## Product
 

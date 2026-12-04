@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MeetingMeter — standalone launcher.
+AgendaBurn — standalone launcher.
 This is the PyInstaller entry point. It bundles the server, UI, and control
 window into one executable that works on any Mac or Windows machine.
 """
@@ -95,7 +95,7 @@ def post_to_slack(webhook_url, meeting_data):
         "blocks": [
             {
                 "type": "header",
-                "text": {"type": "plain_text", "text": f"💸 MeetingMeter: {title}"}
+                "text": {"type": "plain_text", "text": f"💸 AgendaBurn: {title}"}
             },
             {
                 "type": "section",
@@ -110,7 +110,7 @@ def post_to_slack(webhook_url, meeting_data):
             },
             {
                 "type": "context",
-                "elements": [{"type": "mrkdwn", "text": "Sent by *MeetingMeter* — Know the real cost of every meeting."}]
+                "elements": [{"type": "mrkdwn", "text": "Sent by *AgendaBurn* — Know the real cost of every meeting."}]
             }
         ]
     }
@@ -133,7 +133,7 @@ def fetch_calendar_events(ics_url):
     """Fetch and parse upcoming events from a Google Calendar ICS URL."""
     try:
         req = urllib.request.Request(ics_url)
-        req.add_header("User-Agent", "MeetingMeter/1.0")
+        req.add_header("User-Agent", "AgendaBurn/1.0")
         with urllib.request.urlopen(req, timeout=15) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
     except Exception as e:
@@ -362,7 +362,7 @@ def wait_for_server(timeout=6):
 # ── Tkinter control window ─────────────────────────────────────────────────
 def build_ui():
     root = tk.Tk()
-    root.title("MeetingMeter")
+    root.title("AgendaBurn")
     root.resizable(False, False)
     root.configure(bg="#0f0f13")
 
@@ -371,7 +371,7 @@ def build_ui():
     y = (root.winfo_screenheight() - h) // 2
     root.geometry(f"{w}x{h}+{x}+{y}")
 
-    tk.Label(root, text="💸  MeetingMeter",
+    tk.Label(root, text="💸  AgendaBurn",
         bg="#0f0f13", fg="#f0f0f5",
         font=(_FONT, 16, "bold")).pack(pady=(22, 4))
 
