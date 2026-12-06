@@ -8,6 +8,7 @@ const ARTICLES = [
   "/async-first-manifesto-replace-71-of-meetings-with-docs",
   "/how-much-does-a-meeting-cost-your-company",
   "/meeting-cost-calculator-how-much-is-your-stand-up",
+  "/best-meeting-cost-calculators-2026",
   "/why-most-meetings-are-useless-and-cost-you-millions",
 ];
 

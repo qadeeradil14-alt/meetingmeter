@@ -1900,6 +1900,14 @@
       font-size: 0.92rem;
       color: var(--muted);
     }
+    .quick-answer {
+      margin-top: 8px;
+      max-width: 720px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .quick-answer strong { color: var(--text); font-weight: 650; }
     @supports (padding: max(0px)) {
       .app-heading {
         padding-left: max(28px, env(safe-area-inset-left));
@@ -1908,16 +1916,21 @@
     }
 
   </style>
-  <!-- Sentry Error Monitoring -->
+  <!-- Sentry Error Monitoring. Deferred so it does not block first paint.
+       The site CSP does not allow this host, so init no-ops when the script is blocked. -->
   <script
     src="https://browser.sentry-cdn.com/7.92.0/bundle.min.js"
     crossorigin="anonymous"
+    defer
   ></script>
   <script>
-    Sentry.init({
-      dsn: "https://bc3653f01626d9ee2c1832cf084451b0@o4511258654605312.ingest.us.sentry.io/4511258656768000",
-      environment: "production",
-      tracesSampleRate: 1.0,
+    window.addEventListener("DOMContentLoaded", function () {
+      if (!window.Sentry) return;
+      Sentry.init({
+        dsn: "https://bc3653f01626d9ee2c1832cf084451b0@o4511258654605312.ingest.us.sentry.io/4511258656768000",
+        environment: "production",
+        tracesSampleRate: 1.0,
+      });
     });
   </script>
 </head>
@@ -1962,6 +1975,7 @@
 <div class="app-heading">
   <h1 class="app-page-title">Live meeting cost calculator</h1>
   <p class="app-page-sub">Add attendees by role and salary, start the timer, and watch the cost climb in real time.</p>
+  <p class="quick-answer"><strong>Quick answer:</strong> Enter a role and salary for each person, then press Start. The number on screen is their combined pay for the seconds elapsed, using 2,080 work hours a year.</p>
 </div>
 
 
