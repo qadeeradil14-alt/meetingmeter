@@ -174,7 +174,7 @@ main{padding:0 1.5rem 5rem}
 
 /* ── Article typography ──────────────────── */
 article{outline:none}
-article h1{font-size:2.1rem;font-weight:800;line-height:1.2;letter-spacing:-.5px;color:var(--text);margin-bottom:1.5rem}
+article h1,article .article-title{font-size:2.1rem;font-weight:800;line-height:1.2;letter-spacing:-.5px;color:var(--text);margin-bottom:1.5rem}
 article h2{font-size:1.32rem;font-weight:750;color:var(--text);margin:2.65rem 0 .75rem;letter-spacing:-.3px;position:relative;padding-bottom:.6rem}
 article h2::after{content:'';position:absolute;bottom:0;left:0;height:2px;width:36px;background:linear-gradient(90deg,var(--p),var(--pd));border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
 article h2.in::after{width:100%}
@@ -242,7 +242,7 @@ article blockquote p{margin:0;color:#374151}
 
 /* ── Responsive ──────────────────────────── */
 @media(max-width:640px){
-  article h1{font-size:1.6rem}
+  article h1,article .article-title{font-size:1.6rem}
   .sn .nc{display:none}
   .cta-in{flex-direction:column}
   .sfi{flex-direction:column;align-items:flex-start}
@@ -432,7 +432,7 @@ article blockquote p{margin:0;color:#374151}
 <main>
   <div class="aw">
 <article>
-  <h1>The $3,000/Hour Meeting: How Much Your Weekly Stand-Up Really Costs</h1>
+  <p class="article-title">The $3,000/Hour Meeting: How Much Your Weekly Stand-Up Really Costs</p>
 
   <p class="quick-answer"><strong>Quick answer:</strong> To calculate the cost of a meeting, divide each attendee's loaded annual cost by 2,080 work hours, add those hourly rates together, and multiply by the meeting length in hours. Multiply by 52 for a weekly meeting and add 20–30% for opportunity cost. A one-hour meeting with ten senior staff costs about $1,500–$3,000, or $78,000–$156,000 a year if it runs weekly.</p>
 
