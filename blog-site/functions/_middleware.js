@@ -20,17 +20,31 @@ const FILES = new Set([
   "/404.html",
 ]);
 
+const LEGACY_ARTICLES = new Map([
+  [
+    "/async-first-manifesto-replace-meetings-with-docs",
+    "/async-first-manifesto-replace-71-of-meetings-with-docs/",
+  ],
+]);
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const path = url.pathname;
+  const bare = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+
+  const legacyDestination = LEGACY_ARTICLES.get(bare);
+  if (legacyDestination) {
+    url.hostname = "blog.agendaburn.com";
+    url.protocol = "https:";
+    url.pathname = legacyDestination;
+    return Response.redirect(url.toString(), 301);
+  }
 
   if (url.hostname === "agendaburn-blog.pages.dev") {
     url.hostname = "blog.agendaburn.com";
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
-
-  const path = url.pathname;
-  const bare = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
 
   if (path === "/index.html" || (ARTICLES.includes(bare) && path === bare)) {
     url.pathname = path === "/index.html" ? "/" : bare + "/";
