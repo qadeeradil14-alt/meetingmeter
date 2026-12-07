@@ -10,7 +10,8 @@ The blog's canonical host is https://blog.agendaburn.com/. The product is https:
 - [$37 Billion Wasted on Meetings: Is Your Company Guilty?](https://blog.agendaburn.com/37-billion-wasted-on-meetings-is-your-company-guilty/): The $37 billion estimate and how to tell if a company is part of it
 - [Async-First Work: 7 Steps to Replace Meetings with Docs](https://blog.agendaburn.com/async-first-manifesto-replace-71-of-meetings-with-docs/): A written-first replacement for status meetings
 - [How Much Does a Meeting Cost Your Company?](https://blog.agendaburn.com/how-much-does-a-meeting-cost-your-company/): Hourly cost math for a team in the room
-- [Meeting Cost Calculator: What Your Stand-Up Really Costs](https://blog.agendaburn.com/meeting-cost-calculator-how-much-is-your-stand-up/): What a recurring stand-up costs
+- [Meeting Cost Calculator: Stand-Ups Cost $78K/Year](https://blog.agendaburn.com/meeting-cost-calculator-how-much-is-your-stand-up/): A 10-person weekly stand-up at $95–$150 an hour is $49,400–$78,000 a year
+- [Best Meeting Cost Calculators in 2026](https://blog.agendaburn.com/best-meeting-cost-calculators-2026/): AgendaBurn, MeetingToll, Omni Calculator, Calwise, Flowtrace, and Fellow, from public pages only
 - [Why Most Meetings Are Useless (And Cost You Millions)](https://blog.agendaburn.com/why-most-meetings-are-useless-and-cost-you-millions/): Why status meetings fail and what to do instead
 
 ## Product
