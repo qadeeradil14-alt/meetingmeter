@@ -5841,6 +5841,7 @@ Sent via AgendaBurn · agendaburn.com`;
             startNow.addEventListener("click", e => {
               e.preventDefault();
               e.stopPropagation();
+              if (running) return;
               selectCalendarEvent(event);
               document.getElementById("start-btn").click();
             });
