@@ -2195,6 +2195,7 @@
                    border-radius:8px;color:var(--text);font-size:13px;outline:none;box-sizing:border-box;">
           <svg style="position:absolute;left:9px;top:50%;transform:translateY(-50%);pointer-events:none;opacity:0.45;" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
+        <p id="history-storage-note" hidden style="margin:0 0 8px;font-size:12px;line-height:1.45;color:var(--muted);"></p>
         <div class="history-list" id="history-list">
           <div class="empty-state">No meetings saved yet.</div>
         </div>
@@ -2256,6 +2257,7 @@
       <div id="debrief-ai-output" style="display:none;" class="ai-summary-box"></div>
     </div>
 
+    <p id="debrief-storage-note" hidden style="margin:0;font-size:12px;line-height:1.45;color:var(--muted);"></p>
     <div class="modal-actions" style="flex-wrap:wrap;gap:8px;">
       <button class="btn btn-ghost" id="debrief-discard">Discard</button>
       <button class="btn btn-primary" id="debrief-save">Save Meeting</button>
@@ -2267,7 +2269,7 @@
 <div class="modal-overlay" id="save-modal">
   <div class="modal">
     <h2>Save Meeting?</h2>
-    <p>This meeting will be saved to your history.</p>
+    <p id="save-modal-copy">This meeting will be saved to your history.</p>
     <div class="modal-summary">
       <span id="modal-duration">–</span>
       <strong id="modal-cost">$0.00</strong>
@@ -2507,7 +2509,7 @@
         </details>
         <details style="cursor:pointer;">
           <summary style="color:var(--text);font-size:13px;font-weight:500;outline:none;">What data does AgendaBurn collect?</summary>
-          <p style="color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5;">Free users: meeting data stays entirely on your device — nothing is uploaded. Pro users: meeting history is securely stored server-side so it follows you across devices. We use privacy-friendly page analytics only — your meeting details are never sold.</p>
+          <p style="color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5;">Meeting history, salaries, and integration settings stay on this device — in this browser on the website, or in a local file in the desktop app. They are not uploaded to AgendaBurn and do not sync across devices. We use privacy-friendly page analytics only — your meeting details are never sold.</p>
         </details>
       </div>
     </div>
@@ -2653,8 +2655,12 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // Use localhost backend only when running on localhost; otherwise use same-origin (Vercel functions)
+  // Desktop app (localhost:8766) persists history and integrations in local JSON files.
+  // The website uses same-origin Vercel functions for auth, email, Slack, and Zoom only.
+  // /api/history, /api/config, and /api/templates were never deployed: there is no
+  // database in this repo, and Vercel Hobby is already at its 12-function cap.
   const API = (location.hostname === "localhost" || location.hostname === "127.0.0.1") ? "http://localhost:8766" : "";
+  const HAS_LOCAL_BACKEND = API !== "";
   function authHeaders(extra = {}) {
     const token = localStorage.getItem("mm_session_token");
     return token ? { "Authorization": `Bearer ${token}`, ...extra } : { ...extra };
@@ -3200,11 +3206,13 @@
     if (chIdx !== -1) {
       currentHistory[chIdx].title = safeTitle;
       const item = currentHistory[chIdx];
-      fetch(`${API}/api/history`, {
-        method: "POST",
-        headers: authHeaders({ "Content-Type": "application/json" }),
-        body: JSON.stringify(item),
-      }).catch(() => {});
+      if (HAS_LOCAL_BACKEND) {
+        fetch(`${API}/api/history`, {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify(item),
+        }).catch(() => {});
+      }
     }
     // Also update localStorage if present
     const lsHistory = JSON.parse(localStorage.getItem("mm_history") || "[]");
@@ -4014,8 +4022,8 @@ EXAMPLE of correct "actions" output:
     currentDebrief.decisions = document.getElementById("debrief-decisions").value.trim();
     currentDebrief.actions   = document.getElementById("debrief-actions").value.trim();
     document.getElementById("debrief-modal").style.display = "none";
-    await saveMeeting(currentDebrief);
-    showToast("✅ Meeting saved!");
+    const storedOnServer = await saveMeeting(currentDebrief);
+    showToast(storedOnServer ? "✅ Meeting saved!" : "✅ Meeting saved on this device");
     resetAfterSave();
   });
 
@@ -4025,10 +4033,19 @@ EXAMPLE of correct "actions" output:
   });
 
   // ── Save modal (legacy — kept for fallback) ─────────────────
+  function readLocalHistory() {
+    try { return JSON.parse(localStorage.getItem("mm_history") || "[]"); }
+    catch { return []; }
+  }
+
+  // Returns true only when the desktop server accepted the meeting.
+  // The website always stores the meeting in localStorage and returns false.
   async function saveMeeting(debrief) {
     const title = document.getElementById("meeting-title").value || "Untitled Meeting";
     const cost = totalPerSecond() * elapsedSeconds;
-    const payload = {
+    const entry = {
+      id: Date.now(),
+      timestamp: Math.floor(Date.now() / 1000),
       title,
       duration_seconds: elapsedSeconds,
       total_cost: parseFloat(cost.toFixed(2)),
@@ -4037,27 +4054,34 @@ EXAMPLE of correct "actions" output:
       debrief: debrief || null,
     };
 
-    // Always save to localStorage (works in demo mode + as local cache)
-    const stored = JSON.parse(localStorage.getItem("mm_history") || "[]");
-    stored.unshift({ ...payload, id: Date.now(), timestamp: Math.floor(Date.now() / 1000) });
+    const stored = readLocalHistory();
+    stored.unshift(entry);
     localStorage.setItem("mm_history", JSON.stringify(stored.slice(0, 50)));
 
+    if (!HAS_LOCAL_BACKEND) {
+      renderHistory(readLocalHistory());
+      return false;
+    }
+
     try {
-      await fetch(`${API}/api/history`, {
+      const res = await fetch(`${API}/api/history`, {
         method: "POST",
         headers: authHeaders({ "Content-Type": "application/json" }),
-        body: JSON.stringify({ ...payload, id: Date.now(), timestamp: Math.floor(Date.now() / 1000) }),
+        body: JSON.stringify(entry),
       });
+      if (!res.ok) throw new Error(`History API returned ${res.status}`);
       await loadHistory();
+      return true;
     } catch (e) {
-      // Backend not available — render from localStorage
-      renderHistory(JSON.parse(localStorage.getItem("mm_history") || "[]"));
+      renderHistory(readLocalHistory());
+      return false;
     }
   }
 
   document.getElementById("modal-save").addEventListener("click", async () => {
     document.getElementById("save-modal").style.display = "none";
-    await saveMeeting(null);
+    const storedOnServer = await saveMeeting(null);
+    showToast(storedOnServer ? "✅ Meeting saved!" : "✅ Meeting saved on this device");
     resetAfterSave();
   });
 
@@ -4154,21 +4178,26 @@ EXAMPLE of correct "actions" output:
 
   // ── History ────────────────────────────────────────────────
   async function syncLocalHistoryToServer() {
-    const local = JSON.parse(localStorage.getItem("mm_history") || "[]");
+    // Website has nowhere to upload. Never delete the browser copy.
+    if (!HAS_LOCAL_BACKEND) return;
+    const local = readLocalHistory();
     if (!local.length) return;
-    // Upload each local meeting to server (server upserts, so no duplicates)
-    await Promise.allSettled(local.map(item =>
+    const results = await Promise.allSettled(local.map(item =>
       fetch(`${API}/api/history`, {
         method: "POST",
         headers: authHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify(item),
       })
     ));
-    // Clear local after successful sync
-    localStorage.removeItem("mm_history");
+    const allStored = results.every(r => r.status === "fulfilled" && r.value && r.value.ok);
+    if (allStored) localStorage.removeItem("mm_history");
   }
 
   async function loadHistory() {
+    if (!HAS_LOCAL_BACKEND) {
+      renderHistory(readLocalHistory());
+      return;
+    }
     // Show skeleton while fetching
     const listEl = document.getElementById("history-list");
     if (listEl) {
@@ -4323,13 +4352,18 @@ EXAMPLE of correct "actions" output:
         const id = e.currentTarget.dataset.id || e.target.dataset.id;
         const title = item.title || "this meeting";
         if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
-        const local = JSON.parse(localStorage.getItem("mm_history") || "[]");
-        localStorage.setItem("mm_history", JSON.stringify(local.filter(m => String(m.id) !== String(id))));
+        const local = readLocalHistory().filter(m => String(m.id) !== String(id));
+        localStorage.setItem("mm_history", JSON.stringify(local));
+        if (!HAS_LOCAL_BACKEND) {
+          renderHistory(local);
+          return;
+        }
         try {
-          await fetch(`${API}/api/history/${id}`, { method: "DELETE", headers: authHeaders() });
+          const res = await fetch(`${API}/api/history/${id}`, { method: "DELETE", headers: authHeaders() });
+          if (!res.ok) throw new Error(`History API returned ${res.status}`);
           await loadHistory();
         } catch {
-          renderHistory(JSON.parse(localStorage.getItem("mm_history") || "[]"));
+          renderHistory(readLocalHistory());
         }
       });
 
@@ -4358,14 +4392,16 @@ EXAMPLE of correct "actions" output:
             // Update in-memory list
             const chIdx = currentHistory.findIndex(m => String(m.id) === String(item.id));
             if (chIdx !== -1) currentHistory[chIdx].title = newTitle;
-            // Persist to server (upsert)
-            try {
-              await fetch(`${API}/api/history`, {
-                method: "POST",
-                headers: authHeaders({ "Content-Type": "application/json" }),
-                body: JSON.stringify(item),
-              });
-            } catch (_) {}
+            if (HAS_LOCAL_BACKEND) {
+              try {
+                const res = await fetch(`${API}/api/history`, {
+                  method: "POST",
+                  headers: authHeaders({ "Content-Type": "application/json" }),
+                  body: JSON.stringify(item),
+                });
+                if (!res.ok) throw new Error(`History API returned ${res.status}`);
+              } catch (_) {}
+            }
             // Keep localStorage in sync
             const local = JSON.parse(localStorage.getItem("mm_history") || "[]");
             const localIdx = local.findIndex(m => String(m.id) === String(item.id));
@@ -4602,14 +4638,16 @@ EXAMPLE of correct "actions" output:
               history[idx].debrief.aiSummary = summary;
               if (refinedDecisions) history[idx].debrief.decisions = refinedDecisions;
               if (refinedActions)   history[idx].debrief.actions   = refinedActions;
-              // Persist: try server first, fall back to localStorage
-              try {
-                await fetch(`${API}/api/history`, {
-                  method: "POST",
-                  headers: authHeaders({ "Content-Type": "application/json" }),
-                  body: JSON.stringify(history[idx]),
-                });
-              } catch (_) {}
+              if (HAS_LOCAL_BACKEND) {
+                try {
+                  const res = await fetch(`${API}/api/history`, {
+                    method: "POST",
+                    headers: authHeaders({ "Content-Type": "application/json" }),
+                    body: JSON.stringify(history[idx]),
+                  });
+                  if (!res.ok) throw new Error(`History API returned ${res.status}`);
+                } catch (_) {}
+              }
               // Always keep localStorage in sync for offline use
               const local = JSON.parse(localStorage.getItem("mm_history") || "[]");
               const localIdx = local.findIndex(m => String(m.id) === String(item.id));
@@ -4681,10 +4719,14 @@ EXAMPLE of correct "actions" output:
 
   document.getElementById("clear-history-btn").addEventListener("click", async () => {
     if (confirm("Clear all meeting history?")) {
-      // Always clear localStorage first — API is optional (not available on staging/web)
       localStorage.removeItem("mm_history");
       renderHistory([]);
-      try { await fetch(`${API}/api/history`, { method: "DELETE", headers: authHeaders({ "X-Confirm-Clear": "yes" }) }); } catch (_) {}
+      if (HAS_LOCAL_BACKEND) {
+        try {
+          const res = await fetch(`${API}/api/history`, { method: "DELETE", headers: authHeaders({ "X-Confirm-Clear": "yes" }) });
+          if (!res.ok) throw new Error(`History API returned ${res.status}`);
+        } catch (_) {}
+      }
     }
   });
 
@@ -5039,7 +5081,7 @@ Sent via AgendaBurn · agendaburn.com`;
       if (saved) integrationsConfig = { ...integrationsConfig, ...JSON.parse(saved) };
     } catch (e) {}
 
-    if (DEMO_MODE) return;
+    if (DEMO_MODE || !HAS_LOCAL_BACKEND) return;
 
     try {
       const res = await fetch(`${API}/api/config`);
@@ -5061,8 +5103,8 @@ Sent via AgendaBurn · agendaburn.com`;
     // Always persist to localStorage (works everywhere incl. demo + Vercel)
     localStorage.setItem("mm_integrations", JSON.stringify(integrationsConfig));
 
-    if (DEMO_MODE) {
-      showToast("✅ Integrations saved");
+    if (DEMO_MODE || !HAS_LOCAL_BACKEND) {
+      showToast(HAS_LOCAL_BACKEND ? "✅ Integrations saved" : "✅ Integrations saved on this device");
       updateIntegrationStatus();
       return;
     }
@@ -5170,7 +5212,7 @@ Sent via AgendaBurn · agendaburn.com`;
     if (!confirm("Are you absolutely sure? All your Pro history and templates will be gone forever.")) return;
     const token = localStorage.getItem("mm_session_token");
     try {
-      if (token) {
+      if (HAS_LOCAL_BACKEND && token) {
         await fetch(`${API}/api/history`, { method: "DELETE", headers: authHeaders({ "X-Confirm-Clear": "yes" }) }).catch(() => {});
         await fetch(`${API}/api/templates`, { method: "DELETE", headers: authHeaders() }).catch(() => {});
       }
@@ -5996,6 +6038,7 @@ Sent via AgendaBurn · agendaburn.com`;
   }
 
   async function loadTemplatesFromServer() {
+    if (!HAS_LOCAL_BACKEND) return;
     const token = localStorage.getItem("mm_session_token");
     if (!token) return;
     try {
@@ -6056,13 +6099,14 @@ Sent via AgendaBurn · agendaburn.com`;
         const custom = getCustomTemplates().filter(t => t.id !== id);
         localStorage.setItem("mm_templates", JSON.stringify(custom));
         renderTemplateList();
-        // Sync delete to server
-        try {
-          await fetch(`${API}/api/templates/${id}`, {
-            method: "DELETE",
-            headers: authHeaders(),
-          });
-        } catch (_) {}
+        if (HAS_LOCAL_BACKEND) {
+          try {
+            await fetch(`${API}/api/templates/${id}`, {
+              method: "DELETE",
+              headers: authHeaders(),
+            });
+          } catch (_) {}
+        }
       });
     });
   }
@@ -6157,15 +6201,16 @@ Sent via AgendaBurn · agendaburn.com`;
     localStorage.setItem("mm_templates", JSON.stringify(custom));
     document.getElementById("template-name-input").value = "";
     renderTemplateList();
-    showToast(`✅ Template "${name}" saved`);
-    // Sync to server for Pro users
-    try {
-      await fetch(`${API}/api/templates`, {
-        method: "POST",
-        headers: authHeaders({ "Content-Type": "application/json" }),
-        body: JSON.stringify({ id, name, data: tmplData }),
-      });
-    } catch (_) {}
+    showToast(HAS_LOCAL_BACKEND ? `✅ Template "${name}" saved` : `✅ Template "${name}" saved on this device`);
+    if (HAS_LOCAL_BACKEND) {
+      try {
+        await fetch(`${API}/api/templates`, {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ id, name, data: tmplData }),
+        });
+      } catch (_) {}
+    }
   });
 
   // ── Monthly Report ──────────────────────────────────────────
@@ -6404,6 +6449,20 @@ Sent via AgendaBurn · agendaburn.com`;
   });
 
   // ── Init ───────────────────────────────────────────────────
+  if (!HAS_LOCAL_BACKEND) {
+    const historyNote = document.getElementById("history-storage-note");
+    if (historyNote) {
+      historyNote.hidden = false;
+      historyNote.textContent = "Saved in this browser only. Clearing site data deletes this history. It does not sync across devices.";
+    }
+    const debriefNote = document.getElementById("debrief-storage-note");
+    if (debriefNote) {
+      debriefNote.hidden = false;
+      debriefNote.textContent = "Saving keeps this meeting on this device. It is not uploaded.";
+    }
+    const saveCopy = document.getElementById("save-modal-copy");
+    if (saveCopy) saveCopy.textContent = "This meeting will be saved in this browser only. It is not uploaded.";
+  }
   addAttendee();
   loadHistory();
   loadTemplatesFromServer().catch(() => {});
