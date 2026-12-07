@@ -5816,9 +5816,13 @@ Sent via AgendaBurn · agendaburn.com`;
                         : start.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
           const fmt = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
           const displayTitle = simplifyImportedMeetingTitle(event.title || "Untitled");
-          item.innerHTML = `
-            <div class="calendar-event-name">${displayTitle}</div>
-            <div class="calendar-event-meta">${dayLabel} · ${fmt(start)} – ${fmt(end)}</div>`;
+          const name = document.createElement("div");
+          name.className = "calendar-event-name";
+          name.textContent = displayTitle;
+          const meta = document.createElement("div");
+          meta.className = "calendar-event-meta";
+          meta.textContent = `${dayLabel} · ${fmt(start)} – ${fmt(end)}`;
+          item.append(name, meta);
           const doSelect = (ev) => {
             if (ev) { ev.preventDefault(); ev.stopPropagation(); }
             console.log("[AgendaBurn] Calendar event clicked:", event);
@@ -5827,6 +5831,22 @@ Sent via AgendaBurn · agendaburn.com`;
           // Use mousedown so focus/blur interference can't swallow the click
           item.addEventListener("mousedown", doSelect);
           item.addEventListener("click", doSelect);
+          if (!running && Array.isArray(event.attendees) && event.attendees.length > 0) {
+            const startNow = document.createElement("button");
+            startNow.type = "button";
+            startNow.className = "btn btn-primary";
+            startNow.style.cssText = "margin-top:8px;padding:6px 10px;font-size:12px";
+            startNow.textContent = "Start this meeting now";
+            startNow.addEventListener("mousedown", e => e.stopPropagation());
+            startNow.addEventListener("click", e => {
+              e.preventDefault();
+              e.stopPropagation();
+              if (running) return;
+              selectCalendarEvent(event);
+              document.getElementById("start-btn").click();
+            });
+            item.appendChild(startNow);
+          }
           item.onmouseover = () => item.style.background = "var(--surface2)";
           item.onmouseout = () => item.style.background = "none";
           list.appendChild(item);
