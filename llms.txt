@@ -31,6 +31,13 @@ AgendaBurn is the product at https://agendaburn.com. The legacy domain meetingme
 - [AgendaBurn vs Calwise](https://agendaburn.com/vs/calwise)
 - [AgendaBurn vs MeetingToll](https://agendaburn.com/vs/meetingtoll)
 
+## Mac apps
+
+Desktop utilities from Hewad Studio, linked from AgendaBurn and sold once on Gumroad. Native Mac apps are signed and notarized. They are separate from the AgendaBurn calculator.
+
+- [Mac apps](https://agendaburn.com/apps): EdgeDial Lite (free), EdgeDial ($9), CornerCraft ($14), KeyTapper for Mac ($4.99), SolvNote ($12), Tab Overview ($3), and the Mac Power-User Bundle ($27)
+- [Hewad Studio store](https://hewadstudio.gumroad.com/): Gumroad storefront
+
 ## Contact
 
 - [Support](mailto:support@agendaburn.com)

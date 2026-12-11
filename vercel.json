@@ -22,6 +22,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "apps.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "blog/**",
       "use": "@vercel/static"
     },
@@ -165,6 +169,16 @@
     {
       "source": "/terms.html",
       "destination": "/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/apps.html",
+      "destination": "/apps",
+      "statusCode": 301
+    },
+    {
+      "source": "/apps/",
+      "destination": "/apps",
       "statusCode": 301
     },
     {
@@ -358,6 +372,10 @@
     {
       "source": "/terms",
       "destination": "/terms.html"
+    },
+    {
+      "source": "/apps",
+      "destination": "/apps.html"
     },
     {
       "source": "/blog/how-much-does-a-meeting-cost",
