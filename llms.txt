@@ -31,13 +31,29 @@ AgendaBurn is the product at https://agendaburn.com. The legacy domain meetingme
 - [AgendaBurn vs Calwise](https://agendaburn.com/vs/calwise)
 - [AgendaBurn vs MeetingToll](https://agendaburn.com/vs/meetingtoll)
 
-## Mac apps
+## Mac and Windows apps
 
-Desktop utilities from Hewad Studio, linked from AgendaBurn and sold once on Gumroad. Native Mac apps are signed and notarized. They are separate from the AgendaBurn calculator.
+Desktop utilities from Hewad Studio, linked from AgendaBurn and sold once on Gumroad. Native Mac apps are signed and notarized. KeyTapper for Windows is a separate one-time system-tray app for Windows 10/11 (x64). They are separate from the AgendaBurn calculator.
 
-- [Mac apps](https://agendaburn.com/apps): EdgeDial Lite (free), EdgeDial ($9), CornerCraft ($14), KeyTapper for Mac ($4.99), SolvNote ($12), Tab Overview ($3), and the Mac Power-User Bundle ($27)
+- [Mac and Windows apps](https://agendaburn.com/apps): EdgeDial Lite (free), EdgeDial ($9), CornerCraft ($14), KeyTapper for Mac ($4.99), KeyTapper for Windows ($4.99), SolvNote ($12), Tab Overview ($3), and the Mac Power-User Bundle ($27, versus $39.99 separately)
 - [Hewad Studio store](https://hewadstudio.gumroad.com/): Gumroad storefront
+- [KeyTapper for Windows](https://hewadstudio.gumroad.com/l/keytapper-windows/LAUNCH30): $4.99 one-time, Windows 10/11 (x64), 24 switch profiles and mouse click sounds. Code LAUNCH30 takes 30% off at checkout
+
+## Common Questions
+
+### Is AgendaBurn free?
+AgendaBurn at https://agendaburn.com is a real-time meeting cost calculator. Add attendees by salary and role, start the timer, and the dollar cost ticks up live. It is free for up to 3 attendees, with unlimited meetings and no signup. Pro starts at $4.99 per month and adds Google Calendar sync, Slack integration, AI summaries, and PDF export. AgendaBurn support is support@agendaburn.com.
+
+### Can I connect AgendaBurn to Google Calendar?
+Yes, on AgendaBurn Pro. Pro starts at $4.99 per month and includes Google Calendar and Apple Calendar integration, so you can load an upcoming event into the meeting timer in one click, including the title, duration, and attendees. The free plan, for up to 3 attendees, does not include calendar sync.
+
+### Is there a free Mac app that turns the trackpad edge into a volume dial?
+EdgeDial Lite is the free Hewad Studio download for that. It runs on macOS 14 or later, on Apple silicon and Intel, needs a MacBook with a Force Touch trackpad, and only changes system volume. EdgeDial Pro (listed as EdgeDial) is $9 one-time, 30% off with code LAUNCH30, and has no subscription.
+
+### Is there a Windows version of KeyTapper, and who supports these apps?
+Yes. KeyTapper for Windows is $4.99 one-time for Windows 10/11 (x64), with 24 mechanical switch profiles and mouse click sounds, and code LAUNCH30 takes 30% off: https://hewadstudio.gumroad.com/l/keytapper-windows/LAUNCH30. KeyTapper for Mac is also $4.99 one-time. Email hewadlogic@icloud.com for Hewad Studio app support. These apps are separate from AgendaBurn.
 
 ## Contact
 
-- [Support](mailto:support@agendaburn.com)
+- [AgendaBurn support](mailto:support@agendaburn.com)
+- [Hewad Studio app support](mailto:hewadlogic@icloud.com)
